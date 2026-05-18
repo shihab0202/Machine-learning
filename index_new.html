@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diabetes Risk Prediction - DiabetesPred</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+</head>
+<body>
+    <!-- SVG icon sprite -->
+    <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;">
+        <symbol id="icon-info" viewBox="0 0 24 24">
+            <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+        </symbol>
+        <symbol id="icon-rocket" viewBox="0 0 24 24">
+            <path d="M12 2c-1.1 0-2 .9-2 2 0 .2.03.4.08.6L9 7l4 4 2.4-1.1c.2.05.4.08.6.08 1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2h-4zm6.5 12.5c-1.2-.2-2.7.1-4.2.8l-1.7 2.2 2.2-1.7c.7-1.5 1-3 0.8-4.2-.2-1.1-1.1-2-2.2-2.2-1.2-.2-2.7.1-4.2.8L5 19l4 4 5.7-4.7c.7-1.5 1-3 0.8-4.2-.2-1.1-1.1-2-2.2-2.2z"/>
+        </symbol>
+        <symbol id="icon-chart" viewBox="0 0 24 24">
+            <path d="M3 13h2v8H3v-8zm6-6h2v14H9V7zm6 4h2v10h-2V11zm6-8v18h-2V3h2z"/>
+        </symbol>
+        <symbol id="icon-heart" viewBox="0 0 24 24">
+            <path d="M12 21s-8-5.8-8-10a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 4.2-8 10-8 10z"/>
+        </symbol>
+        <symbol id="icon-clipboard" viewBox="0 0 24 24">
+            <path d="M7 3h10a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm5 2a3 3 0 0 0-3 3h6a3 3 0 0 0-3-3z"/>
+        </symbol>
+        <symbol id="icon-user" viewBox="0 0 24 24">
+            <path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.4 0-8 3.6-8 8h2a6 6 0 0 1 12 0h2c0-4.4-3.6-8-8-8z"/>
+        </symbol>
+    </svg>
+    <header class="navbar">
+        <div class="navbar-content">
+            <div class="brand">
+                <span class="logo-icon">🏥</span>
+                <div>
+                    <span class="logo-text">DiabetesPrediction</span>
+                    <p class="navbar-subtitle">AI-powered diabetes risk assessment</p>
+                </div>
+            </div>
+            <nav class="nav-links">
+                <a href="#predictionForm"><svg class="icon" aria-hidden="true"><use href="#icon-rocket"/></svg>Start assessment</a>
+            </nav>
+            <button id="themeToggle" class="btn-theme" type="button">Dark Mode</button>
+        </div>
+    </header>
+
+    <main class="page-container">
+        <section class="hero">
+            <div class="hero-copy">
+                <span class="eyebrow">Health intelligence</span>
+                <h1>Fast, trusted diabetes risk insights from machine learning</h1>
+                <p>Use a clinical-grade prediction model to understand your diabetes risk in seconds. This tool helps you prepare for the next conversation with your healthcare provider.</p>
+                <div class="hero-actions">
+                    <a href="#predictionForm" class="btn-primary"><svg class="icon" aria-hidden="true"><use href="#icon-rocket"/></svg>Start Assessment</a>
+                    <a href="#overview" class="btn-secondary"><svg class="icon" aria-hidden="true"><use href="#icon-info"/></svg>Learn More</a>
+                </div>
+            </div>
+            <div class="hero-panel card">
+                <div class="stat-grid">
+                    <div class="stat-card">
+                        <svg class="icon icon-stat" aria-hidden="true"><use href="#icon-clipboard"/></svg>
+                        <span>7</span>
+                        <p>Standard inputs</p>
+                    </div>
+                    <div class="stat-card">
+                        <svg class="icon icon-stat" aria-hidden="true"><use href="#icon-chart"/></svg>
+                        <span>Real-time</span>
+                        <p>Model inference</p>
+                    </div>
+                    <div class="stat-card">
+                        <svg class="icon icon-stat" aria-hidden="true"><use href="#icon-heart"/></svg>
+                        <span>Practical</span>
+                        <p>Actionable awareness</p>
+                    </div>
+                </div>
+                <div class="feature-list">
+                    <h3>Core inputs</h3>
+                    <ul>
+                        <li><svg class="icon icon-feature" aria-hidden="true"><use href="#icon-user"/></svg>Pregnancies & age</li>
+                        <li><svg class="icon icon-feature" aria-hidden="true"><use href="#icon-chart"/></svg>Glucose & blood pressure</li>
+                        <li><svg class="icon icon-feature" aria-hidden="true"><use href="#icon-clipboard"/></svg>Insulin, BMI & skin thickness</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="app-grid home-grid">
+            <div class="form-section card">
+                <div class="section-header">
+                    <h2>Diabetes risk prediction</h2>
+                    <p>Enter the most important health values and receive a crisp yes/no status plus confidence percentage.</p>
+                </div>
+                <form id="predictionForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="pregnancies">Pregnancies</label>
+                            <input type="number" id="pregnancies" name="pregnancies" min="0" step="1" required placeholder="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="glucose">Glucose (mg/dL)</label>
+                            <input type="number" id="glucose" name="glucose" min="0" step="0.1" required placeholder="120">
+                        </div>
+                        <div class="form-group">
+                            <label for="blood_pressure">Blood Pressure (mmHg)</label>
+                            <input type="number" id="blood_pressure" name="blood_pressure" min="0" step="0.1" required placeholder="80">
+                        </div>
+                        <div class="form-group">
+                            <label for="skin_thickness">Skin Thickness (mm)</label>
+                            <input type="number" id="skin_thickness" name="skin_thickness" min="0" step="0.1" required placeholder="20">
+                        </div>
+                        <div class="form-group">
+                            <label for="insulin">Insulin (mu U/ml)</label>
+                            <input type="number" id="insulin" name="insulin" min="0" step="0.1" required placeholder="79">
+                        </div>
+                        <div class="form-group">
+                            <label for="bmi">BMI</label>
+                            <input type="number" id="bmi" name="bmi" min="0" step="0.1" required placeholder="25">
+                        </div>
+                        <div class="form-group">
+                            <label for="age">Age</label>
+                            <input type="number" id="age" name="age" min="0" max="150" step="1" required placeholder="30">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-submit">Predict</button>
+                </form>
+            </div>
+
+            <aside class="impact-panel card">
+                <div class="section-header">
+                    <h3>Feature impact</h3>
+                    <p>These inputs have the strongest influence on the outcome.</p>
+                </div>
+                <ul class="impact-list">
+                    <li><strong>Glucose:</strong> High values strongly raise risk.</li>
+                    <li><strong>BMI:</strong> Higher body mass is linked with increased diabetes risk.</li>
+                    <li><strong>Blood Pressure:</strong> Elevated pressure often aligns with metabolic risk.</li>
+                    <li><strong>Insulin:</strong> Extreme insulin values may indicate imbalance.</li>
+                    <li><strong>Age:</strong> Risk increases with older age.</li>
+                    <li><strong>Pregnancies:</strong> Multiple pregnancies can raise long-term risk.</li>
+                </ul>
+            </aside>
+        </section>
+
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Analyzing your health data...</p>
+        </div>
+
+        <div id="resultSection" class="result-section hidden">
+            <div id="result" class="result-box"></div>
+            <button type="button" class="btn-reset" onclick="resetForm()">New Assessment</button>
+        </div>
+
+        <div id="errorSection" class="error-section hidden">
+            <h2>⚠️ Error</h2>
+            <p id="errorMessage"></p>
+            <button type="button" class="btn-reset" onclick="resetForm()">Try Again</button>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content footer-panel">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <span class="logo-icon">🏥</span>
+                    <div>
+                        <span class="logo-text">DiabetesPrediction</span>
+                        <p class="footer-copy">A clean and intuitive risk assessment experience for better daily health awareness.</p>
+                    </div>
+                </div>
+                <div class="footer-summary">
+                    <div class="footer-summary-icon">💡</div>
+                    <div>
+                        <h4><svg class="icon" aria-hidden="true"><use href="#icon-heart"/></svg>Why it matters</h4>
+                        <p>A diabetes prediction system helps detect diabetes risk early, increases health awareness, supports quick medical decisions, saves time and cost, and provides a smart machine learning–based healthcare solution.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-note">&copy; 2026 Diabetes Prediction System</div>
+        </div>
+    </footer>
+
+    <script src="../static/js/script.js"></script>
+</body>
+</html>
